@@ -5,7 +5,7 @@ import AdminOrders from '../views/admin/AdminOrders.vue'
 export default {
   path: '/admin',
   component: Admin,
-  meta: { requiresAuth: true },
+  meta: { requiresAuth: true, requiresAdmin: true },
   children: [
     {
       path: 'users',
