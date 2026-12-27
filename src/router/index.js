@@ -29,11 +29,16 @@ export const router = createRouter({
   ]
 })
 
-router.beforeEach((to, from) => {
+router.beforeEach(async (to) => {
   if (to.matched.some((record) => record.meta.requiresAuth)) {
     const authStore = useAuthStore()
     if (!authStore.accessToken) {
       return '/auth/login'
+    }
+    if (to.matched.some((record) => record.meta.requiresAdmin)) {
+      // After a page reload the user info is not loaded yet
+      if (!authStore.userInfo) await authStore.retrieveUserInfo()
+      if (!authStore.userInfo?.roles?.includes('Admin')) return '/'
     }
   }
 })

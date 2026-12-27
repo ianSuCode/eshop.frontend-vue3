@@ -62,7 +62,7 @@ nav a {
 }
 
 nav a {
-  color: var(-main-green);
+  color: var(--main-green);
 }
 
 nav a.selected::before {

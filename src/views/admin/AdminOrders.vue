@@ -61,7 +61,7 @@ const handleDelete = async (order, orderGroupindex, orderIndex) => {
                 <option value="processing">processing</option>
                 <option value="shipping">shipping</option>
                 <option value="done">done</option>
-                <option value="done">cancel</option>
+                <option value="cancel">cancel</option>
               </select>
             </td>
             <td><button @click="() => handleDelete(order, orderGroupindex, orderIndex)">Delete</button></td>
